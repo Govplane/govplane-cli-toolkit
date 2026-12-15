@@ -102,7 +102,7 @@ describe('govplane build', () => {
       .filter((name) => name.startsWith('policy-bundle.') && name !== 'policy-bundle.json');
 
     expect(rebuilt).toHaveLength(1);
-    expect(readBundle(sandbox, rebuilt[0] as string).checksum).toBe(first);
+    expect(readBundle(sandbox, rebuilt[0]).checksum).toBe(first);
   });
 
   it('never overwrites an existing bundle', async () => {
